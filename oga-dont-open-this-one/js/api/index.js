@@ -1,0 +1,26 @@
+(function () {
+  var scripts = document.scripts;
+  var current = scripts[scripts.length - 1];
+  var base = current.src.substring(0, current.src.lastIndexOf("/"));
+  document.write('<script src="' + base + '/core.js"></script>');
+  document.write('<script src="' + base + '/auth-api.js"></script>');
+  document.write('<script src="' + base + '/ai-api.js"></script>');
+  document.write('<script src="' + base + '/collections-api.js"></script>');
+  document.write('<script src="' + base + '/rest-api.js"></script>');
+  document.write('<script src="' + base + '/requests-api.js"></script>');
+  document.write('<script src="' + base + '/responses-api.js"></script>');
+  document.write('<script src="' + base + '/codegen-api.js"></script>');
+  document.write('<script src="' + base + '/graphql-api.js"></script>');
+  document.write('<script src="' + base + '/auth-profiles-api.js"></script>');
+  document.write('<script src="' + base + '/templates-api.js"></script>');
+  document.write('<script src="' + base + '/environments-api.js"></script>');
+  document.write('<script src="' + base + '/integrations-api.js"></script>');
+  document.write('<script src="' + base + '/load-testing-api.js"></script>');
+  document.write('<script src="' + base + '/mock-server-api.js"></script>');
+  document.write('<script src="' + base + '/monitoring-api.js"></script>');
+  document.write('<script src="' + base + '/rest-extended-api.js"></script>');
+  document.write('<script src="' + base + '/security-api.js"></script>');
+  document.write('<script src="' + base + '/teams-api.js"></script>');
+  document.write('<script src="' + base + '/websocket-api.js"></script>');
+  document.write('<script src="' + base + '/graphql-extended-api.js"></script>');
+})();

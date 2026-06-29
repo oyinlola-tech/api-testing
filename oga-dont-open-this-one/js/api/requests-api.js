@@ -1,0 +1,43 @@
+(function () {
+  var A = window.API || {};
+
+  A.createRequest = function (data) { return A.request("requestsCreate", data); };
+  A.listRequests = function () { return A.request("requestsList", {}, "GET"); };
+  A.getRequest = function (id) { return A.request("requestsGet", { id: id }, "GET"); };
+  A.updateRequest = function (data) { return A.request("requestsUpdate", data, "PATCH"); };
+  A.deleteRequest = function (data) { return A.request("requestsDelete", data, "DELETE"); };
+  A.setRequestHeaders = function (data) { return A.request("requestHeadersCreate", data); };
+  A.getRequestHeaders = function (id) { return A.request("requestHeadersList", { id: id }, "GET"); };
+  A.updateRequestHeader = function (data) { return A.request("requestHeadersUpdate", data, "PATCH"); };
+  A.deleteRequestHeader = function (data) { return A.request("requestHeadersDelete", data, "DELETE"); };
+  A.setQueryParams = function (data) { return A.request("queryParamsCreate", data); };
+  A.getQueryParams = function (id) { return A.request("queryParamsList", { id: id }, "GET"); };
+  A.updateQueryParam = function (data) { return A.request("queryParamsUpdate", data, "PATCH"); };
+  A.deleteQueryParam = function (data) { return A.request("queryParamsDelete", data, "DELETE"); };
+  A.setPathParams = function (data) { return A.request("pathParamsCreate", data); };
+  A.getPathParams = function (id) { return A.request("pathParamsList", { id: id }, "GET"); };
+  A.updatePathParam = function (data) { return A.request("pathParamsUpdate", data, "PATCH"); };
+  A.deletePathParam = function (data) { return A.request("pathParamsDelete", data, "DELETE"); };
+  A.setRequestCookies = function (data) { return A.request("requestCookiesCreate", data); };
+  A.getRequestCookies = function (id) { return A.request("requestCookiesList", { id: id }, "GET"); };
+  A.updateRequestCookie = function (data) { return A.request("requestCookiesUpdate", data, "PATCH"); };
+  A.deleteRequestCookie = function (data) { return A.request("requestCookiesDelete", data, "DELETE"); };
+  A.setBodyJson = function (data) { return A.request("bodyJsonSet", data); };
+  A.getBodyJson = function (id) { return A.request("bodyJsonGet", { id: id }, "GET"); };
+  A.setBodyXml = function (data) { return A.request("bodyXmlSet", data); };
+  A.getBodyXml = function (id) { return A.request("bodyXmlGet", { id: id }, "GET"); };
+  A.setBodyText = function (data) { return A.request("bodyTextSet", data); };
+  A.getBodyText = function (id) { return A.request("bodyTextGet", { id: id }, "GET"); };
+  A.setBodyFormData = function (data) { return A.request("bodyFormDataSet", data); };
+  A.getBodyFormData = function (id) { return A.request("bodyFormDataGet", { id: id }, "GET"); };
+  A.setBodyUrlEncoded = function (data) { return A.request("bodyUrlEncodedSet", data); };
+  A.getBodyUrlEncoded = function (id) { return A.request("bodyUrlEncodedGet", { id: id }, "GET"); };
+  A.uploadBinary = function (data) { return A.request("bodyBinaryUpload", data); };
+  A.startMultipartUpload = function (data) { return A.request("bodyMultipartUpload", data); };
+  A.uploadMultipartFile = function (data) { return A.request("bodyMultipartFilesUpload", data); };
+  A.deleteMultipartFile = function (data) { return A.request("bodyMultipartFileDelete", data, "DELETE"); };
+  A.setRequestAuth = function (data) { return A.request("requestAuthSet", data); };
+  A.getRequestAuth = function (id) { return A.request("requestAuthGet", { id: id }, "GET"); };
+
+  window.API = A;
+})();

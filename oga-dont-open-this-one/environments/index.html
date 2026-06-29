@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Environments - ApiForge</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <link href="../../css/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+  <header class="flex items-center justify-between h-14 px-container-padding bg-surface-container-lowest border-b border-outline-variant shrink-0">
+    <div class="flex items-center gap-2">
+      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#6474dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7v10l10 5 10-5V7l-10-5z"/><path d="M2 7l10 5 10-5"/><path d="M12 22V12"/></svg>
+      <span class="font-headline-md text-headline-md font-bold text-on-surface">ApiForge</span>
+      <span class="text-on-surface-variant font-label-sm text-label-sm hidden sm:inline">Environments</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button class="header-settings-btn flex items-center gap-1 px-3 py-1.5 bg-surface-container-low text-on-surface rounded font-label-sm text-label-sm hover:bg-surface-container transition-colors"><span class="material-symbols-outlined text-[18px]">settings</span></button>
+    </div>
+  </header>
+  <div class="flex flex-1 overflow-hidden">
+    <aside id="app-sidebar"></aside>
+    <main class="flex-1 overflow-y-auto p-container-padding">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-stack-lg">
+          <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold">Environments</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-base">Manage variables, secrets, configuration profiles, and execution contexts.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-stack-md">
+          <a href="create/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">add_box</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Create Environment</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">New environment profile</p>
+            </div>
+          </div>
+        </a>
+          <a href="details/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">visibility</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Environment Details</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">View configuration</p>
+            </div>
+          </div>
+        </a>
+          <a href="variables/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">data_object</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Variables Manager</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage variables</p>
+            </div>
+          </div>
+        </a>
+          <a href="secrets/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">key</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Secrets Manager</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage & rotate secrets</p>
+            </div>
+          </div>
+        </a>
+          <a href="permissions/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">lock</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Permissions</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Access control</p>
+            </div>
+          </div>
+        </a>
+          <a href="history/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">history</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">History</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Change history & rollback</p>
+            </div>
+          </div>
+        </a>
+          <a href="import/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">file_upload</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Import Variables</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Bulk variable import</p>
+            </div>
+          </div>
+        </a>
+          <a href="export/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">file_download</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Export Variables</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Export to JSON/CSV</p>
+            </div>
+          </div>
+        </a>
+          <a href="backup-restore/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">backup</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Backup & Restore</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Backup and recovery</p>
+            </div>
+          </div>
+        </a>
+          <a href="settings/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">settings</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Settings</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Environment configuration</p>
+            </div>
+          </div>
+        </a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../../js/api/index.js"></script>
+  <script src="../../js/main/index.js"></script>
+  <script src="../../js/brand.js"></script>
+  <script>
+    UI.onReady(function() {
+      UI.initSidebar();
+      UI.initApiUrlSettings();
+    });
+  </script>
+</body>
+</html>

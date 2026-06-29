@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Utilities - ApiForge</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <link href="../../css/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+  <header class="flex items-center justify-between h-14 px-container-padding bg-surface-container-lowest border-b border-outline-variant shrink-0">
+    <div class="flex items-center gap-2">
+      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#6474dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7v10l10 5 10-5V7l-10-5z"/><path d="M2 7l10 5 10-5"/><path d="M12 22V12"/></svg>
+      <span class="font-headline-md text-headline-md font-bold text-on-surface">ApiForge</span>
+      <span class="text-on-surface-variant font-label-sm text-label-sm hidden sm:inline">API Utilities</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button class="header-settings-btn flex items-center gap-1 px-3 py-1.5 bg-surface-container-low text-on-surface rounded font-label-sm text-label-sm hover:bg-surface-container transition-colors" title="Settings">
+        <span class="material-symbols-outlined text-[18px]">settings</span>
+      </button>
+    </div>
+  </header>
+  <div class="flex flex-1 overflow-hidden">
+    <aside id="app-sidebar"></aside>
+    <main class="flex-1 overflow-y-auto p-container-padding">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-stack-lg">
+          <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold">API Utilities</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-base">REST request building, response inspection, code generation, and more.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-stack-md">
+          <a href="request-builder/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">build</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Request Builder</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Build and send HTTP requests</p>
+            </div>
+          </div>
+        </a>
+          <a href="request-history/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">history</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Request History</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Browse past requests</p>
+            </div>
+          </div>
+        </a>
+          <a href="response-viewer/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">visibility</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Response Viewer</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Inspect saved responses</p>
+            </div>
+          </div>
+        </a>
+          <a href="response-timing/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">timer</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Response Timing</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Analyze request timing</p>
+            </div>
+          </div>
+        </a>
+          <a href="response-analysis/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">analytics</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Response Analysis</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Status code insights</p>
+            </div>
+          </div>
+        </a>
+          <a href="auth-manager/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">verified_user</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Auth Manager</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Configure authorization</p>
+            </div>
+          </div>
+        </a>
+          <a href="headers-manager/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">list_alt</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Headers Manager</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage request headers</p>
+            </div>
+          </div>
+        </a>
+          <a href="cookies-manager/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">cookie</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Cookies Manager</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage cookies</p>
+            </div>
+          </div>
+        </a>
+          <a href="query-params/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">link</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Query Parameters</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">URL query params</p>
+            </div>
+          </div>
+        </a>
+          <a href="path-params/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">route</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Path Parameters</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Dynamic route params</p>
+            </div>
+          </div>
+        </a>
+          <a href="multipart-upload/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">cloud_upload</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Multipart Upload</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">File uploads</p>
+            </div>
+          </div>
+        </a>
+          <a href="templates/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">description</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Request Templates</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Reusable templates</p>
+            </div>
+          </div>
+        </a>
+          <a href="code-generator/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">code</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Code Generator</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Generate client code</p>
+            </div>
+          </div>
+        </a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../../js/api/index.js"></script>
+  <script src="../../js/main/index.js"></script>
+  <script src="../../js/brand.js"></script>
+  <script>
+    UI.onReady(function () {
+      UI.initSidebar();
+      UI.initApiUrlSettings();
+    });
+  </script>
+</body>
+</html>

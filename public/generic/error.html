@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Error | AuthGate API</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#414752",
+            "surface-dim": "#d9dadb",
+            "inverse-surface": "#2e3132",
+            "error-container": "#ffdad6",
+            "surface-bright": "#f8f9fa",
+            "error": "#ba1a1a",
+            "primary-fixed": "#dde1ff",
+            "surface-container-highest": "#e1e3e4",
+            "tertiary": "#2a489c",
+            "primary-container": "#0052ff",
+            "background": "#f8f9fa",
+            "tertiary-fixed-dim": "#b5c4ff",
+            "secondary-fixed": "#dce3f0",
+            "inverse-primary": "#b7c4ff",
+            "primary-fixed-dim": "#b7c4ff",
+            "surface-tint": "#004ced",
+            "on-primary-container": "#dfe3ff",
+            "on-secondary-fixed": "#151c26",
+            "on-primary-fixed": "#001452",
+            "tertiary-container": "#4561b6",
+            "on-tertiary-fixed": "#00174d",
+            "secondary-fixed-dim": "#c0c7d4",
+            "on-surface": "#191c1d",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#434656",
+            "on-secondary-container": "#5c636f",
+            "primary": "#003ec7",
+            "on-tertiary": "#ffffff",
+            "secondary": "#585f6a",
+            "outline": "#737688",
+            "on-error-container": "#93000a",
+            "outline-variant": "#c3c5d9",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-container": "#edeeef",
+            "on-error": "#ffffff",
+            "surface-container-low": "#f3f4f5",
+            "on-primary-fixed-variant": "#0038b6",
+            "on-secondary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface-variant": "#e1e3e4",
+            "on-tertiary-fixed-variant": "#214195",
+            "tertiary-fixed": "#dbe1ff",
+            "surface": "#f8f9fa",
+            "on-background": "#191c1d",
+            "surface-container-high": "#e7e8e9",
+            "secondary-container": "#dae0ee",
+            "on-tertiary-container": "#dee3ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "stack-sm": "8px",
+            "unit": "4px",
+            "stack-lg": "32px",
+            "stack-md": "16px",
+            "container-padding": "24px",
+            "gutter": "16px"
+          },
+          "fontFamily": {
+            "display": ["Inter"],
+            "label": ["Inter"],
+            "h1": ["Inter"],
+            "code": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "h2": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "h1": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "code": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "h2": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      background-color: #FFFFFF;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen text-on-surface font-body-lg antialiased">
+  <header class="bg-surface border-b border-outline-variant z-50">
+    <nav class="flex justify-between items-center h-16 px-container-padding w-full max-w-[1200px] mx-auto">
+      <div class="flex items-center gap-stack-md">
+        <span class="text-h1 font-h1 font-bold text-primary">AuthGate API</span>
+      </div>
+      <div class="flex items-center gap-gutter">
+        <button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary-container/10 transition-colors cursor-pointer active:opacity-80">
+          <span class="material-symbols-outlined text-secondary">help_outline</span>
+        </button>
+        <button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-primary-container/10 transition-colors cursor-pointer active:opacity-80">
+          <span class="material-symbols-outlined text-secondary">settings</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+  <main class="flex-grow flex items-center justify-center p-container-padding">
+    <div class="w-full max-w-[400px] bg-surface-container-lowest border border-outline-variant p-stack-lg flex flex-col items-center text-center">
+      <div class="relative mb-stack-lg">
+        <div class="w-16 h-16 rounded-full bg-error-container flex items-center justify-center">
+          <span class="material-symbols-outlined text-error text-[40px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+        </div>
+        <div class="absolute -top-1 -right-1 w-4 h-4 bg-primary rounded-full border-2 border-surface-container-lowest"></div>
+      </div>
+      <h1 class="font-h1 text-h1 text-on-surface mb-stack-sm">Authentication Error</h1>
+      <p class="font-body-sm text-body-sm text-on-surface-variant mb-stack-lg max-w-[300px]">
+        Invalid credentials or request timeout. Please verify your API key and network connection before attempting to authenticate again.
+      </p>
+      <div class="w-full bg-surface-container-low border-l-4 border-primary p-stack-md text-left mb-stack-lg">
+        <div class="flex gap-stack-sm items-start">
+          <span class="material-symbols-outlined text-primary text-[18px]">info</span>
+          <div>
+            <span class="font-label text-label text-secondary uppercase block mb-1">Status Code</span>
+            <code class="font-code text-code text-on-surface">ERR_AUTH_TIMEOUT_408</code>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col gap-stack-sm w-full">
+        <a class="bg-primary-container text-on-primary font-body-lg py-stack-md px-stack-lg w-full transition-all hover:bg-primary active:opacity-80 flex items-center justify-center gap-2 no-underline" href="../login/login.html">
+          <span class="material-symbols-outlined text-[20px]">refresh</span>
+          Try Again
+        </a>
+        <a class="bg-transparent border border-outline-variant text-primary font-body-lg py-stack-md px-stack-lg w-full transition-all hover:bg-primary-container/5 active:opacity-80 no-underline text-center" href="#">
+          Contact Support
+        </a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-surface border-t border-outline-variant">
+    <div class="flex flex-col md:flex-row justify-between items-center py-stack-md px-container-padding w-full max-w-[1200px] mx-auto">
+      <div class="font-body-sm text-body-sm text-secondary mb-4 md:mb-0">&copy; 2026 Oluwayemi Oyinlola. All rights reserved.</div>
+       
+    </div>
+  </footer>
+  <script src="../js/config.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

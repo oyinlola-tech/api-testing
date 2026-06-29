@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GraphQL - ApiForge</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet" />
+  <link href="../../css/styles.css" rel="stylesheet" />
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+  <header class="flex items-center justify-between h-14 px-container-padding bg-surface-container-lowest border-b border-outline-variant shrink-0">
+    <div class="flex items-center gap-2">
+      <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="#6474dc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7v10l10 5 10-5V7l-10-5z"/><path d="M2 7l10 5 10-5"/><path d="M12 22V12"/></svg>
+      <span class="font-headline-md text-headline-md font-bold text-on-surface">ApiForge</span>
+      <span class="text-on-surface-variant font-label-sm text-label-sm hidden sm:inline">GraphQL</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button class="header-settings-btn flex items-center gap-1 px-3 py-1.5 bg-surface-container-low text-on-surface rounded font-label-sm text-label-sm hover:bg-surface-container transition-colors" title="Settings">
+        <span class="material-symbols-outlined text-[18px]">settings</span>
+      </button>
+    </div>
+  </header>
+  <div class="flex flex-1 overflow-hidden">
+    <aside id="app-sidebar"></aside>
+    <main class="flex-1 overflow-y-auto p-container-padding">
+      <div class="max-w-5xl mx-auto">
+        <div class="mb-stack-lg">
+          <h1 class="font-headline-lg text-headline-lg text-on-surface font-bold">GraphQL</h1>
+          <p class="font-body-md text-body-md text-on-surface-variant mt-base">GraphQL tooling — query builder, schema explorer, introspection, and more.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-stack-md">
+          <a href="query-builder/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">graphic_eq</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Query Builder</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Build and execute queries</p>
+            </div>
+          </div>
+        </a>
+          <a href="mutation-builder/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">edit_note</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Mutation Builder</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Build and execute mutations</p>
+            </div>
+          </div>
+        </a>
+          <a href="variables-editor/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">data_object</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Variables Editor</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage variable sets</p>
+            </div>
+          </div>
+        </a>
+          <a href="schema-explorer/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">schema</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Schema Explorer</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Explore schema types</p>
+            </div>
+          </div>
+        </a>
+          <a href="introspection/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">search</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">Introspection</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Run introspection</p>
+            </div>
+          </div>
+        </a>
+          <a href="graphql-auth/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">lock</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">GraphQL Auth</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Configure auth</p>
+            </div>
+          </div>
+        </a>
+          <a href="graphql-history/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">history</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">GraphQL History</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Browse execution history</p>
+            </div>
+          </div>
+        </a>
+          <a href="graphql-docs/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">menu_book</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">GraphQL Docs</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Browse documentation</p>
+            </div>
+          </div>
+        </a>
+          <a href="graphql-collections/index.html" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-stack-md hover:bg-surface-container hover:border-primary/30 transition-all group">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]">folder_special</span>
+            </div>
+            <div>
+              <h3 class="font-label-lg text-label-lg text-on-surface font-semibold group-hover:text-primary transition-colors">GraphQL Collections</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Organize queries</p>
+            </div>
+          </div>
+        </a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../../js/api/index.js"></script>
+  <script src="../../js/main/index.js"></script>
+  <script src="../../js/brand.js"></script>
+  <script>
+    UI.onReady(function () {
+      UI.initSidebar();
+      UI.initApiUrlSettings();
+    });
+  </script>
+</body>
+</html>

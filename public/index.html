@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>AuthGate API — Testing Console</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-secondary-fixed-variant": "#414752",
+            "surface-dim": "#d9dadb",
+            "inverse-surface": "#2e3132",
+            "error-container": "#ffdad6",
+            "surface-bright": "#f8f9fa",
+            "error": "#ba1a1a",
+            "primary-fixed": "#dde1ff",
+            "surface-container-highest": "#e1e3e4",
+            "tertiary": "#2a489c",
+            "primary-container": "#0052ff",
+            "background": "#f8f9fa",
+            "tertiary-fixed-dim": "#b5c4ff",
+            "secondary-fixed": "#dce3f0",
+            "inverse-primary": "#b7c4ff",
+            "primary-fixed-dim": "#b7c4ff",
+            "surface-tint": "#004ced",
+            "on-primary-container": "#dfe3ff",
+            "on-secondary-fixed": "#151c26",
+            "on-primary-fixed": "#001452",
+            "tertiary-container": "#4561b6",
+            "on-tertiary-fixed": "#00174d",
+            "secondary-fixed-dim": "#c0c7d4",
+            "on-surface": "#191c1d",
+            "on-primary": "#ffffff",
+            "on-surface-variant": "#434656",
+            "on-secondary-container": "#5c636f",
+            "primary": "#003ec7",
+            "on-tertiary": "#ffffff",
+            "secondary": "#585f6a",
+            "outline": "#737688",
+            "on-error-container": "#93000a",
+            "outline-variant": "#c3c5d9",
+            "inverse-on-surface": "#f0f1f2",
+            "surface-container": "#edeeef",
+            "on-error": "#ffffff",
+            "surface-container-low": "#f3f4f5",
+            "on-primary-fixed-variant": "#0038b6",
+            "on-secondary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface-variant": "#e1e3e4",
+            "on-tertiary-fixed-variant": "#214195",
+            "tertiary-fixed": "#dbe1ff",
+            "surface": "#f8f9fa",
+            "on-background": "#191c1d",
+            "surface-container-high": "#e7e8e9",
+            "secondary-container": "#dae0ee",
+            "on-tertiary-container": "#dee3ff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "stack-sm": "8px",
+            "unit": "4px",
+            "stack-lg": "32px",
+            "stack-md": "16px",
+            "container-padding": "24px",
+            "gutter": "16px"
+          },
+          "fontFamily": {
+            "display": ["Inter"],
+            "label": ["Inter"],
+            "h1": ["Inter"],
+            "code": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "h2": ["Inter"],
+            "body-sm": ["Inter"]
+          },
+          "fontSize": {
+            "display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "label": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "h1": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "code": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "h2": ["18px", { "lineHeight": "24px", "fontWeight": "600" }],
+            "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    body {
+      background-color: #f8f9fa;
+    }
+    .page-card {
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .page-card:hover {
+      border-color: #0052ff;
+      box-shadow: 0 0 0 1px rgba(0, 82, 255, 0.1);
+    }
+    #search:focus {
+      border-color: #0052ff;
+      box-shadow: 0 0 0 2px rgba(0, 82, 255, 0.05);
+      outline: none;
+    }
+    .flow-line {
+      width: 1px;
+      background: #c3c5d9;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-body-sm text-on-surface">
+  <header class="bg-surface border-b border-outline-variant sticky top-0 z-50">
+    <div class="flex justify-between items-center h-16 px-container-padding w-full max-w-[1200px] mx-auto">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary text-3xl">terminal</span>
+        <span class="text-h1 font-h1 font-bold text-primary">AuthGate API</span>
+      </div>
+      <div class="flex items-center gap-stack-sm">
+        <span class="font-code text-code text-on-surface-variant bg-surface-container-low px-2 py-1">v1.0</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow px-container-padding py-stack-lg">
+    <div class="w-full max-w-[1200px] mx-auto">
+      <div class="mb-stack-lg">
+        <h1 class="font-display text-display text-on-surface mb-unit">Auth Testing Console</h1>
+        <p class="font-body-sm text-body-sm text-on-surface-variant">Frontend pages for testing authentication flows — Registration, Login, Google Authenticator (2FA), OTP Verification & Password Reset. Connected to <code class="font-code text-code bg-surface-container-low px-1">http://localhost:8000/api</code>.</p>
+      </div>
+
+      <div class="relative mb-stack-lg max-w-md">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-[18px]">search</span>
+        <input class="w-full h-10 pl-9 pr-3 border border-outline-variant bg-surface-container-lowest font-body-sm text-body-sm text-on-surface placeholder:text-outline-variant" id="search" placeholder="Filter pages..." type="text" />
+      </div>
+
+      <div class="flex flex-col gap-stack-lg" id="page-groups">
+        <!-- Registration Flow -->
+        <div class="page-group" data-group="registration">
+          <div class="flex items-center gap-stack-sm mb-stack-md">
+            <span class="material-symbols-outlined text-primary text-[20px]">person_add</span>
+            <h2 class="font-h2 text-h2 text-on-surface">Registration</h2>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-stack-sm">
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="register/register.html">
+              <span class="material-symbols-outlined text-primary text-[18px]">app_registration</span>
+              <span class="block font-label text-label text-on-surface mt-1">Register</span>
+              <span class="block font-code text-code text-on-surface-variant">/register</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="register/register-success.html">
+              <span class="material-symbols-outlined text-[#2e7d32] text-[18px]">check_circle</span>
+              <span class="block font-label text-label text-on-surface mt-1">Register Success</span>
+              <span class="block font-code text-code text-on-surface-variant">success</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="register/register-error.html">
+              <span class="material-symbols-outlined text-error text-[18px]">warning</span>
+              <span class="block font-label text-label text-on-surface mt-1">Register Error</span>
+              <span class="block font-code text-code text-on-surface-variant">error</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Login Flow -->
+        <div class="page-group" data-group="login">
+          <div class="flex items-center gap-stack-sm mb-stack-md">
+            <span class="material-symbols-outlined text-primary text-[20px]">login</span>
+            <h2 class="font-h2 text-h2 text-on-surface">Login</h2>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-stack-sm">
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="login/login.html">
+              <span class="material-symbols-outlined text-primary text-[18px]">login</span>
+              <span class="block font-label text-label text-on-surface mt-1">Login</span>
+              <span class="block font-code text-code text-on-surface-variant">/login</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="login/login-success.html">
+              <span class="material-symbols-outlined text-[#2e7d32] text-[18px]">check_circle</span>
+              <span class="block font-label text-label text-on-surface mt-1">Login Success</span>
+              <span class="block font-code text-code text-on-surface-variant">success</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="login/login-error.html">
+              <span class="material-symbols-outlined text-error text-[18px]">warning</span>
+              <span class="block font-label text-label text-on-surface mt-1">Login Error</span>
+              <span class="block font-code text-code text-on-surface-variant">error</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Forgot Password Flow -->
+        <div class="page-group" data-group="password">
+          <div class="flex items-center gap-stack-sm mb-stack-md">
+            <span class="material-symbols-outlined text-primary text-[20px]">lock_reset</span>
+            <h2 class="font-h2 text-h2 text-on-surface">Password Reset</h2>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-stack-sm">
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="forgotpassword/forgot-password.html">
+              <span class="material-symbols-outlined text-primary text-[18px]">lock_reset</span>
+              <span class="block font-label text-label text-on-surface mt-1">Forgot Password</span>
+              <span class="block font-code text-code text-on-surface-variant">/forgotPassword</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="forgotpassword/forgot-password-success.html">
+              <span class="material-symbols-outlined text-[#2e7d32] text-[18px]">check_circle</span>
+              <span class="block font-label text-label text-on-surface mt-1">Reset Success</span>
+              <span class="block font-code text-code text-on-surface-variant">success</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="forgotpassword/forgot-password-error.html">
+              <span class="material-symbols-outlined text-error text-[18px]">warning</span>
+              <span class="block font-label text-label text-on-surface mt-1">Reset Error</span>
+              <span class="block font-code text-code text-on-surface-variant">error</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="otp/resend-otp.html">
+              <span class="material-symbols-outlined text-primary text-[18px]">forward_to_inbox</span>
+              <span class="block font-label text-label text-on-surface mt-1">Resend OTP</span>
+              <span class="block font-code text-code text-on-surface-variant">/resendOtp</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="otp/resend-otp-success.html">
+              <span class="material-symbols-outlined text-[#2e7d32] text-[18px]">check_circle</span>
+              <span class="block font-label text-label text-on-surface mt-1">Resend Success</span>
+              <span class="block font-code text-code text-on-surface-variant">success</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="forgotpassword/reset-password-link.html">
+              <span class="material-symbols-outlined text-primary text-[18px]">link</span>
+              <span class="block font-label text-label text-on-surface mt-1">Reset via Link</span>
+              <span class="block font-code text-code text-on-surface-variant">resetPassword</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- OTP Verification Flow -->
+        <div class="page-group" data-group="otp">
+          <div class="flex items-center gap-stack-sm mb-stack-md">
+            <span class="material-symbols-outlined text-primary text-[20px]">verified</span>
+            <h2 class="font-h2 text-h2 text-on-surface">OTP Verification</h2>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-stack-sm">
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="otp/otp-verification.html">
+              <span class="material-symbols-outlined text-primary text-[18px]">verified</span>
+              <span class="block font-label text-label text-on-surface mt-1">OTP Verification</span>
+              <span class="block font-code text-code text-on-surface-variant">/verifyOtp</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="otp/otp-success.html">
+              <span class="material-symbols-outlined text-[#2e7d32] text-[18px]">check_circle</span>
+              <span class="block font-label text-label text-on-surface mt-1">OTP Success</span>
+              <span class="block font-code text-code text-on-surface-variant">success</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="otp/otp-error.html">
+              <span class="material-symbols-outlined text-error text-[18px]">warning</span>
+              <span class="block font-label text-label text-on-surface mt-1">OTP Error</span>
+              <span class="block font-code text-code text-on-surface-variant">error</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Change Password Flow -->
+        <div class="page-group" data-group="change-password">
+          <div class="flex items-center gap-stack-sm mb-stack-md">
+            <span class="material-symbols-outlined text-primary text-[20px]">key</span>
+            <h2 class="font-h2 text-h2 text-on-surface">Change Password</h2>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-stack-sm">
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="changepassword/change-password.html">
+              <span class="material-symbols-outlined text-primary text-[18px]">key</span>
+              <span class="block font-label text-label text-on-surface mt-1">Change Password</span>
+              <span class="block font-code text-code text-on-surface-variant">/changePassword</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="changepassword/change-password-success.html">
+              <span class="material-symbols-outlined text-[#2e7d32] text-[18px]">check_circle</span>
+              <span class="block font-label text-label text-on-surface mt-1">Change Success</span>
+              <span class="block font-code text-code text-on-surface-variant">success</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="changepassword/change-password-error.html">
+              <span class="material-symbols-outlined text-error text-[18px]">warning</span>
+              <span class="block font-label text-label text-on-surface mt-1">Change Error</span>
+              <span class="block font-code text-code text-on-surface-variant">error</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2FA / Google Authenticator Flow -->
+        <div class="page-group" data-group="two-factor">
+          <div class="flex items-center gap-stack-sm mb-stack-md">
+            <span class="material-symbols-outlined text-primary text-[20px]">shield</span>
+            <h2 class="font-h2 text-h2 text-on-surface">Google Authenticator (2FA)</h2>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-stack-sm">
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="2fa/two-factor.html">
+              <span class="material-symbols-outlined text-primary text-[18px]">shield</span>
+              <span class="block font-label text-label text-on-surface mt-1">2FA Verify</span>
+              <span class="block font-code text-code text-on-surface-variant">/verify2FA</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="2fa/2fa-setup.html">
+              <span class="material-symbols-outlined text-primary text-[18px]">qr_code_2</span>
+              <span class="block font-label text-label text-on-surface mt-1">2FA Setup</span>
+              <span class="block font-code text-code text-on-surface-variant">/enable2FA</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="2fa/2fa-setup-success.html">
+              <span class="material-symbols-outlined text-[#2e7d32] text-[18px]">check_circle</span>
+              <span class="block font-label text-label text-on-surface mt-1">Setup Success</span>
+              <span class="block font-code text-code text-on-surface-variant">success</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="2fa/two-factor-success.html">
+              <span class="material-symbols-outlined text-[#2e7d32] text-[18px]">check_circle</span>
+              <span class="block font-label text-label text-on-surface mt-1">2FA Success</span>
+              <span class="block font-code text-code text-on-surface-variant">success</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="2fa/two-factor-error.html">
+              <span class="material-symbols-outlined text-error text-[18px]">warning</span>
+              <span class="block font-label text-label text-on-surface mt-1">2FA Error</span>
+              <span class="block font-code text-code text-on-surface-variant">error</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Generic Pages -->
+        <div class="page-group" data-group="generic">
+          <div class="flex items-center gap-stack-sm mb-stack-md">
+            <span class="material-symbols-outlined text-primary text-[20px]">description</span>
+            <h2 class="font-h2 text-h2 text-on-surface">Generic & Utility</h2>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-stack-sm">
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="generic/generic-success.html?message=Test+completed">
+              <span class="material-symbols-outlined text-[#2e7d32] text-[18px]">check_circle</span>
+              <span class="block font-label text-label text-on-surface mt-1">Generic Success</span>
+              <span class="block font-code text-code text-on-surface-variant">?message=</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="generic/generic-error.html?code=ERR_TEST&message=Test+error">
+              <span class="material-symbols-outlined text-error text-[18px]">warning</span>
+              <span class="block font-label text-label text-on-surface mt-1">Generic Error</span>
+              <span class="block font-code text-code text-on-surface-variant">?code=&message=</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="generic/success.html">
+              <span class="material-symbols-outlined text-[#2e7d32] text-[18px]">check_circle</span>
+              <span class="block font-label text-label text-on-surface mt-1">Success Legacy</span>
+              <span class="block font-code text-code text-on-surface-variant">generic</span>
+            </a>
+            <a class="page-card block bg-surface-container-lowest border border-outline-variant p-stack-md no-underline" href="generic/error.html">
+              <span class="material-symbols-outlined text-error text-[18px]">warning</span>
+              <span class="block font-label text-label text-on-surface mt-1">Error Legacy</span>
+              <span class="block font-code text-code text-on-surface-variant">generic</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- API Info -->
+        <div class="page-group" data-group="api">
+          <div class="flex items-center gap-stack-sm mb-stack-md">
+            <span class="material-symbols-outlined text-primary text-[20px]">api</span>
+            <h2 class="font-h2 text-h2 text-on-surface">API Configuration</h2>
+          </div>
+          <div class="bg-surface-container-lowest border border-outline-variant p-stack-lg">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-stack-lg">
+              <div>
+                <span class="font-label text-label text-on-surface-variant uppercase tracking-wider">Base URL</span>
+                <div class="font-code text-code bg-surface-container-low px-2 py-1 mt-unit text-primary">http://localhost:8000/api</div>
+              </div>
+              <div>
+                <span class="font-label text-label text-on-surface-variant uppercase tracking-wider">API Methods Available</span>
+                <div class="font-code text-code text-on-surface-variant mt-unit flex flex-wrap gap-1">
+                  <span class="bg-surface-container-low px-1">register</span>
+                  <span class="bg-surface-container-low px-1">login</span>
+                  <span class="bg-surface-container-low px-1">logout</span>
+                  <span class="bg-surface-container-low px-1">forgotPassword</span>
+                  <span class="bg-surface-container-low px-1">resetPassword</span>
+                  <span class="bg-surface-container-low px-1">verifyOtp</span>
+                  <span class="bg-surface-container-low px-1">resendOtp</span>
+                  <span class="bg-surface-container-low px-1">changePassword</span>
+                  <span class="bg-surface-container-low px-1">verify2FA</span>
+                  <span class="bg-surface-container-low px-1">enable2FA</span>
+                  <span class="bg-surface-container-low px-1">disable2FA</span>
+                  <span class="bg-surface-container-low px-1">get2FASecret</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden flex items-center justify-center py-stack-lg text-on-surface-variant" id="no-results">
+        <span class="material-symbols-outlined text-[32px] mr-stack-sm">search_off</span>
+        <span class="font-body-lg text-body-lg">No pages match your filter.</span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-surface border-t border-outline-variant mt-auto">
+    <div class="flex flex-col md:flex-row justify-between items-center py-stack-md px-container-padding w-full max-w-[1200px] mx-auto">
+      <span class="text-label font-label text-on-surface-variant mb-stack-sm md:mb-0">&copy; 2026 Oluwayemi Oyinlola. All rights reserved.</span>
+
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('search').addEventListener('input', function () {
+      var q = this.value.toLowerCase().trim();
+      var groups = document.querySelectorAll('.page-group');
+      var anyVisible = false;
+
+      groups.forEach(function (group) {
+        var cards = group.querySelectorAll('.page-card');
+        var groupVisible = false;
+
+        cards.forEach(function (card) {
+          var text = card.textContent.toLowerCase();
+          if (!q || text.indexOf(q) !== -1) {
+            card.style.display = 'block';
+            groupVisible = true;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        if (groupVisible) {
+          group.style.display = 'block';
+          anyVisible = true;
+        } else {
+          group.style.display = q ? 'none' : 'block';
+          if (!q) anyVisible = true;
+        }
+      });
+
+      document.getElementById('no-results').classList.toggle('hidden', anyVisible);
+    });
+  </script>
+</body>
+</html>
